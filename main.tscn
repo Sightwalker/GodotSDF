@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://codiogtj4b7n1"]
+
+[ext_resource type="Script" uid="uid://c00uqbd4203dt" path="res://addons/godot_sdf/sdf_manager.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bmyvb0h3wqt0a" path="res://addons/godot_sdf/sdf_renderer.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://dfrcsomfl70k6" path="res://addons/godot_sdf/sdf_raymarch.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://b0ffpn16e6a0f" path="res://addons/godot_sdf/sdf_shape.gd" id="4_1bvp3"]
+
+[sub_resource type="Resource" id="Resource_1bvp3"]
+script = ExtResource("3_h2yge")
+metadata/_custom_type_script = "uid://dfrcsomfl70k6"
+
+[node name="Main" type="Node"]
+
+[node name="SDFManager" type="Node3D" parent="."]
+script = ExtResource("1_ig7tw")
+metadata/_custom_type_script = "uid://c00uqbd4203dt"
+
+[node name="SDFShape" type="Node3D" parent="SDFManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.826821)
+script = ExtResource("4_1bvp3")
+metadata/_custom_type_script = "uid://b0ffpn16e6a0f"
+
+[node name="SDFRenderer" type="Node3D" parent="SDFManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+script = ExtResource("2_0xm2m")
+sdf_raymarch = SubResource("Resource_1bvp3")
+
+[node name="Camera3D" type="Camera3D" parent="."]
